@@ -1,3 +1,4 @@
+![numpy logo](https://user-images.githubusercontent.com/1217238/65354639-dd928f80-dba4-11e9-833b-bc3e8c6a737d.png)
 # `Numpy` alapok
 
 Importálás: 
