@@ -1,11 +1,15 @@
 A [tictactoe.py](https://github.com/gabboraron/python_nyelvtan/blob/master/tictactoe/tictactoe.py) egy amőba játék a számítógép elle na mestérseg intelligenciát imitálva.
 
 > 
-> X | X | O
+>  X | X | O
+> 
 > ---+---+---
-> O | X | X
+>
+>  O | X | X
+>
 > ---+---+---
-> X | O | O
+>
+>  X | O | O
 >
 
 Az `AI` imitációja:
