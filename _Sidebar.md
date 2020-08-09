@@ -7,3 +7,4 @@
 ***
 # Adatfeldolgozás és vizualizáció
 * [`Numpy` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Numpy-alapok)
+* [`Pandas` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Pandas-alapok)
