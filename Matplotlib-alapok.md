@@ -1,5 +1,5 @@
 ![matplotlib logo](https://matplotlib.org/3.3.0/_static/logo2_compressed.svg)
-Installálás: `pip install matplotlib` `conda install matplotlib`
+Installálás: `pip install matplotlib` `conda install matplotlib` ubuntun kelleni fog még a `apt-get install python-tk`
 
 > Hivatalos doksi: https://matplotlib.org/
 
@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-x = np.linespaces(0,10,20)
+x = np.linspace(0,10,20)
 ```
 Lehetőségek:
 * `plt.plot(x)` kirajzolja az adatokat
