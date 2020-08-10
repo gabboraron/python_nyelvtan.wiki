@@ -8,4 +8,4 @@
 # Adatfeldolgozás és vizualizáció
 * [`Numpy` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Numpy-alapok)
 * [`Pandas` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Pandas-alapok)
-* [`Matplotlib`](https://github.com/gabboraron/python_nyelvtan/wiki/Matplotlib-alapok)
+* [`Matplotlib` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Matplotlib-alapok)
