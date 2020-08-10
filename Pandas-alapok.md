@@ -1,4 +1,6 @@
 ![pandas in python](https://knowledgeguru4u.com/wp-content/uploads/2020/03/Pandas-in-python.jpg)
+> Hivatalos dokumentáció: https://pandas.pydata.org/pandas-docs/stable/
+
 Installálás: `pip install pandas`
 # `Series`
 ```Python
@@ -320,3 +322,237 @@ sales count    2.000000   1.0     1.0   1.0   1.0
       max    100.000000   4.0   200.0   5.0   6.0
 
 ```
+
+# `join`
+```Python
+import numpy as np
+import pandas as pd
+
+x1 = {'a':[1,2,3], 'b':[6,7,5]}
+y1 = {'c':[3,4,5], 'd':[2,3,6]}
+
+x = pd.DataFrame(x1, index = ['p1','p2','p3']) # Fontos az azonos sornév !
+y = pd.DataFrame(y1, index = ['p1','p2','p3']) # Fontos az azonos sornév !
+
+x # Output
+    a  b
+p1  1  6
+p2  2  7
+p3  3  5
+
+y   # Output
+    c  d
+p1  3  2
+p2  4  3
+p3  5  6
+
+x.join(y)  # x-hez y-t csatoljuk
+    a  b  c  d
+p1  1  6  3  2
+p2  2  7  4  3
+p3  3  5  5  6
+
+y.join(x)  # y-hoz x-et csatoljuk
+    c  d  a  b
+p1  3  2  1  6
+p2  4  3  2  7
+p3  5  6  3  5
+
+y = pd.DataFrame(y1, index = ['p1','p4','p5'])  # Más sornevekkel
+
+x.join(y, how = "outer")  # az azonos nevűeket joinolja, a többi NaN
+      a    b    c    d
+p1  1.0  6.0  3.0  2.0
+p2  2.0  7.0  NaN  NaN
+p3  3.0  5.0  NaN  NaN
+p4  NaN  NaN  4.0  3.0
+p5  NaN  NaN  5.0  6.0
+
+x.join(y, how = "left")  # baloldalon a nem NaN kezdetű sorok
+    a  b    c    d
+p1  1  6  3.0  2.0
+p2  2  7  NaN  NaN
+p3  3  5  NaN  NaN
+
+x.join(y, how = "right")  # jobb oldalról nézve, a nem NaN végű sorok
+      a    b  c  d
+p1  1.0  6.0  3  2
+p4  NaN  NaN  4  3
+p5  NaN  NaN  5  6
+```
+
+# `concat()`
+```Python
+import numpy as np
+import pandas as pd
+
+x1 = {'a':[1,1,1,1,1],'b':[1,1,1,1,1], 'c':[1,1,1,1,1], 'd':[1,1,1,1,1], 'e':[1,1,1,1,1]}
+x2 = {'e':[2,2,2,2,2],'f':[2,2,2,2,2], 'g':[2,2,2,2,2], 'h':[2,2,2,2,2], 'i':[2,2,2,2,2]}
+x3 = {'a':[3,3,3,3,3],'b':[3,3,3,3,3], 'c':[3,3,3,3,3], 'd':[3,3,3,3,3], 'e':[3,3,3,3,3]}
+
+df1 = pd.DataFrame(x1, index = [1,2,3,4,5])
+df2 = pd.DataFrame(x2, index = [1,2,3,4,5])
+df3 = pd.DataFrame(x3, index = [5,6,7,8,9])
+
+df1
+   a  b  c  d  e
+1  1  1  1  1  1
+2  1  1  1  1  1
+3  1  1  1  1  1
+4  1  1  1  1  1
+5  1  1  1  1  1
+
+df2
+   e  f  g  h  i
+1  2  2  2  2  2
+2  2  2  2  2  2
+3  2  2  2  2  2
+4  2  2  2  2  2
+5  2  2  2  2  2
+
+pd.concat([df1,df2])  # két táblázat össszefűzése azonos oszlop mentén
+     a    b    c    d  e    f    g    h    i
+1  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+2  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+3  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+4  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+5  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+1  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+2  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+3  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+4  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+5  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+
+pd.concat([df1,df2],axis = 1)  # két táblázat össszefűzése azonos sorindex mentén
+
+   a  b  c  d  e  e  f  g  h  i
+1  1  1  1  1  1  2  2  2  2  2
+2  1  1  1  1  1  2  2  2  2  2
+3  1  1  1  1  1  2  2  2  2  2
+4  1  1  1  1  1  2  2  2  2  2
+5  1  1  1  1  1  2  2  2  2  2
+
+pd.concat([df1,df2],axis = 0)
+
+     a    b    c    d  e    f    g    h    i
+1  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+2  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+3  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+4  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+5  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+1  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+2  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+3  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+4  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+5  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+
+pd.concat([df1,df3],axis = 0)  # két táblázat össszefűzése azonos oszlopnevek mentén
+   a  b  c  d  e
+1  1  1  1  1  1
+2  1  1  1  1  1
+3  1  1  1  1  1
+4  1  1  1  1  1
+5  1  1  1  1  1
+5  3  3  3  3  3
+6  3  3  3  3  3
+7  3  3  3  3  3
+8  3  3  3  3  3
+9  3  3  3  3  3
+
+pd.concat([df1,df3],axis = 1)   # két táblázat össszefűzése folytatólagosan az azonos oszlopneveket figyelmen kívűl hagyva
+
+     a    b    c    d    e    a    b    c    d    e
+1  1.0  1.0  1.0  1.0  1.0  NaN  NaN  NaN  NaN  NaN
+2  1.0  1.0  1.0  1.0  1.0  NaN  NaN  NaN  NaN  NaN
+3  1.0  1.0  1.0  1.0  1.0  NaN  NaN  NaN  NaN  NaN
+4  1.0  1.0  1.0  1.0  1.0  NaN  NaN  NaN  NaN  NaN
+5  1.0  1.0  1.0  1.0  1.0  3.0  3.0  3.0  3.0  3.0
+6  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+7  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+8  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+9  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+
+pd.concat([df1,df2,df3])  # három táblázat össszefűzése az azonos oszlopneveket figyelve
+
+     a    b    c    d  e    f    g    h    i
+1  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+2  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+3  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+4  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+5  1.0  1.0  1.0  1.0  1  NaN  NaN  NaN  NaN
+1  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+2  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+3  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+4  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+5  NaN  NaN  NaN  NaN  2  2.0  2.0  2.0  2.0
+5  3.0  3.0  3.0  3.0  3  NaN  NaN  NaN  NaN
+6  3.0  3.0  3.0  3.0  3  NaN  NaN  NaN  NaN
+7  3.0  3.0  3.0  3.0  3  NaN  NaN  NaN  NaN
+8  3.0  3.0  3.0  3.0  3  NaN  NaN  NaN  NaN
+9  3.0  3.0  3.0  3.0  3  NaN  NaN  NaN  NaN
+
+pd.concat([df1,df2,df3], axis = 1)   # három táblázat össszefűzése folytatólagosan az azonos oszlopneveket figyelmen kívűl hagyva
+
+     a    b    c    d    e    e    f    g    h    i    a    b    c    d    e
+1  1.0  1.0  1.0  1.0  1.0  2.0  2.0  2.0  2.0  2.0  NaN  NaN  NaN  NaN  NaN
+2  1.0  1.0  1.0  1.0  1.0  2.0  2.0  2.0  2.0  2.0  NaN  NaN  NaN  NaN  NaN
+3  1.0  1.0  1.0  1.0  1.0  2.0  2.0  2.0  2.0  2.0  NaN  NaN  NaN  NaN  NaN
+4  1.0  1.0  1.0  1.0  1.0  2.0  2.0  2.0  2.0  2.0  NaN  NaN  NaN  NaN  NaN
+5  1.0  1.0  1.0  1.0  1.0  2.0  2.0  2.0  2.0  2.0  3.0  3.0  3.0  3.0  3.0
+6  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+7  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+8  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+9  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  NaN  3.0  3.0  3.0  3.0  3.0
+
+```
+
+# `merge()`
+```Python
+import numpy as np
+import pandas as pd
+
+df1 = pd.DataFrame({'key1':[1,2,3], 'a': [2,3,4], 'b':[5,6,7]})
+df2 = pd.DataFrame({'key1':[1,2,3], 'c': [1,2,9], 'd':[5,8,9]})
+
+df1
+   key1  c  d
+0     1  1  5
+1     2  2  8
+2     3  9  9
+
+pd.merge(df1,df2)  # számít a sorrend!
+   key1  a  b  c  d
+0     1  2  5  1  5
+1     2  3  6  2  8
+2     3  4  7  9  9
+
+pd.merge(df2,df1)   # számít a sorrend!
+   key1  c  d  a  b
+0     1  1  5  2  5
+1     2  2  8  3  6
+2     3  9  9  4  7
+
+pd.merge(df2,df1, on  = 'key1') # minek a mentén mergeljünk
+   key1  c  d  a  b
+0     1  1  5  2  5
+1     2  2  8  3  6
+2     3  9  9  4  7
+```
+
+# Egyéb
+* `.index`   megadja a sor indexeket tól-ig és a lépést
+* `.columns` megadja a sorneveket
+* `DataFramenév['oszlopnév'].sum()`  megadja az oszlop elemeinek összegét
+* `DataFramenév['oszlopnév'].apply(sajátFüggvény)` alkalmazza a `sajátFüggvény`-t az oszlop minden elemére
+* `DataFramenév.sort_values('oszlopnév')` oszlop szerint szortálja a teljes DataFrame-et
+* `DataFramenév['oszlopnév'].unique()`az egyedi, nem ismétlődő értékeket listázza ki
+* `DataFramenév.isnull()` `Boolean`-ként visszadja, hogy nulla-e az érték a tlejes táblázatra
+
+# Fájlkezelés
+* `json`           `dictn in files`
+* `csv`            `pd.read_csv('fájlnév.csv')`
+* `excel`           > `pip install lxml`
+* `html`            > `pip install html5lib`
+* webről betölteni  > `pd.read_html('http://myhost.sic/fájlnév.csv')`
+* `sql`             > `pip install sqlolchemy`
+
