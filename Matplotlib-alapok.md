@@ -1,0 +1,1 @@
+![matplotlib logo](https://matplotlib.org/3.3.0/_static/logo2_compressed.svg)
