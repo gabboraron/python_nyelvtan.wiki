@@ -2,7 +2,8 @@
 > hivatalos doksi: https://seaborn.pydata.org/
 >
 > installálás: `conda install seaborn` és `pip install seaborn`
-
+>
+> egy jó összefoglaló: https://www.datacamp.com/community/tutorials/seaborn-python-tutorial
 
 
 
