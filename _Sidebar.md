@@ -9,3 +9,4 @@
 * [`Numpy` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Numpy-alapok)
 * [`Pandas` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Pandas-alapok)
 * [`Matplotlib` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Matplotlib-alapok)
+* [`Seaborn` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Seaborn)
