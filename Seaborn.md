@@ -4,6 +4,8 @@
 > installálás: `conda install seaborn` és `pip install seaborn`
 >
 > egy jó összefoglaló: https://www.datacamp.com/community/tutorials/seaborn-python-tutorial
+>
+> mintaadatok elérhetőek a seaborn github oldalán: https://github.com/mwaskom/seaborn-data
 
 
 
