@@ -10,3 +10,4 @@
 * [`Pandas` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Pandas-alapok)
 * [`Matplotlib` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Matplotlib-alapok)
 * [`Seaborn` alapok](https://github.com/gabboraron/python_nyelvtan/wiki/Seaborn)
+* [`plotly` és `cufflinks`](https://github.com/gabboraron/python_nyelvtan/wiki/Plotly-%C3%A9s-cufflinks)
