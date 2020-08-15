@@ -556,3 +556,5 @@ pd.merge(df2,df1, on  = 'key1') # minek a mentén mergeljünk
 * webről betölteni  > `pd.read_html('http://myhost.sic/fájlnév.csv')`
 * `sql`             > `pip install sqlolchemy`
 
+# Adatvizualizáció pandákkal
+> doksi: https://pandas.pydata.org/pandas-docs/stable/user_guide/visualization.html
